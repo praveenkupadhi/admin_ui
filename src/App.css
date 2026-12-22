@@ -18,8 +18,16 @@
   justify-content: center;
   gap: 0.5rem;
 }
+.container {
+  width: min(100%, 1140px);
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
 table {
-  width: 1110px;
+  width: 100%;
+  min-width: 700px;
   border-collapse: collapse;
 }
 thead > tr > th,
@@ -27,9 +35,16 @@ tbody > tr > td {
   border-bottom: 1px solid rgb(203, 200, 200);
   text-align: center;
   height: 3rem;
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
 }
-#search {
+#member-search {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 32rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   border-radius: 0.5rem;
   font-size: 1.2rem;
   border: 1px solid rgb(203, 200, 200);
@@ -37,8 +52,58 @@ tbody > tr > td {
   padding: 5px 5px 5px 15px;
   transition: border 0.2s;
 }
-#search:hover {
+#member-search::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#member-search:hover,
+#member-search:focus {
   border: 1px solid rgb(2, 141, 141);
+}
+.empty-state {
+  text-align: center;
+  margin: 2rem 0;
+}
+.icon-button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  line-height: 1;
+}
+.icon-button:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgb(2, 141, 141);
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.edit-fields {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+.edit-fields label {
+  display: grid;
+  gap: 0.35rem;
+}
+.edit-fields input {
+  min-width: 0;
+  font-size: 1rem;
+  padding: 0.5rem;
 }
 #deleteChecked {
   border: 1px solid rgb(198, 191, 191);
@@ -56,6 +121,10 @@ tbody > tr > td {
   background-color: rgb(232, 18, 18);
   color: snow;
   border: 1px solid rgb(255, 47, 0);
+}
+#deleteChecked:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 thead > tr > th > input,
 tbody > tr > td > input {
@@ -111,4 +180,15 @@ tbody > tr > td > input:hover {
   display: grid;
   place-content: center;
   min-height: 100dvh;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .grid-center {
+    display: block;
+    padding-top: 1rem;
+  }
 }
